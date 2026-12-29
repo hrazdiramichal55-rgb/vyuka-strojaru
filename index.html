@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><title>Výuka strojařů</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13181c);--ink:light-dark(#171c20,#eef1f3);--line:light-dark(#8b959c,#66727b);--b:light-dark(#1f659c,#7fbcec);--bi:light-dark(#fff,#13181c);--ch:light-dark(#b3261e,#ff9d94)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif}
+main{max-width:420px;margin:0 auto;padding:18vh 20px 40px}h1{font-size:32px;line-height:1.15;margin:0 0 8px}p{margin:0 0 20px}
+label{display:block;font-weight:600}input[type=password]{display:block;width:100%;font:inherit;padding:10px 12px;margin:6px 0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}
+.z{font-weight:400;margin-bottom:18px}button{font:inherit;font-weight:700;padding:10px 20px;border:0;border-radius:6px;background:var(--b);color:var(--bi);cursor:pointer}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #f07c26;outline-offset:2px}#ch{color:var(--ch);font-weight:600;margin:16px 0 0;min-height:1.55em}</style></head><body><main><h1>Výuka strojařů</h1><p>Zadej heslo, které máš od učitele v Classroomu.</p>
+<form><label for="h">Heslo</label><input type="password" id="h" autocomplete="current-password" autocapitalize="off" spellcheck="false" required autofocus><label class="z"><input type="checkbox" id="z"> Zapamatovat na tomto počítači</label><button>Otevřít</button></form><p id="ch" role="alert"></p><noscript>Zapni v prohlížeči JavaScript.</noscript></main><script>
+(()=>{const S=Uint8Array.from(atob('INbsau/PJOHtLBP6GI3MdQ=='),c=>c.charCodeAt(0)),IT=600000,K='vyuka-inventoru',q=s=>document.querySelector(s),ch=t=>q('#ch').textContent=t;
+if(!window.crypto||!crypto.subtle){ch('Otevři stránku přes adresu, která začíná https://.');q('button').disabled=true;return}
+const cti=async f=>{for(let i=0;;i++)try{const r=await fetch(f);if(!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())}catch(e){if(i>2)throw new Error('sit');await new Promise(r=>setTimeout(r,400*(i+1)))}};
+const uloz=(s,v)=>{try{s.setItem(K,v)}catch(e){}},vem=s=>{try{return s.getItem(K)}catch(e){return null}};
+const otevri=async raw=>{const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),d=b=>crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},k,b.subarray(12));
+ const b=await cti('d/obsah.bin');let t;try{t=new TextDecoder().decode(await d(b))}catch(e){throw new Error('heslo')}
+ return()=>{window.__desifruj=async f=>d(await cti(f));document.open();document.write(t);document.close()}};
+const b64=u=>btoa(String.fromCharCode(...u)),zpet=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+q('form').onsubmit=async e=>{e.preventDefault();const b=q('button');b.disabled=true;ch('');
+ try{const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(q('#h').value.trim().normalize('NFC')),'PBKDF2',false,['deriveBits']);
+  const raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:S,iterations:IT,hash:'SHA-256'},m,256)),jdi=await otevri(raw);
+  uloz(q('#z').checked?localStorage:sessionStorage,b64(raw));jdi()}
+ catch(x){b.disabled=false;if(x.message==='heslo'){ch('Heslo nesouhlasí. Zkontroluj velká a malá písmena.');q('#h').select()}else ch('Stránka se nenačetla. Zkontroluj připojení a zkus to znovu.')}};
+const u=vem(sessionStorage)||vem(localStorage);if(u)otevri(zpet(u)).then(j=>j()).catch(()=>{})})()</script></body></html>
