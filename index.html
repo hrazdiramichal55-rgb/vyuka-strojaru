@@ -6,7 +6,7 @@ label{display:block;font-weight:600}input[type=password]{display:block;width:100
 .z{font-weight:400;margin-bottom:18px}button{font:inherit;font-weight:700;padding:10px 20px;border:0;border-radius:6px;background:var(--b);color:var(--bi);cursor:pointer}button:disabled{opacity:.6}
 :focus-visible{outline:3px solid #f07c26;outline-offset:2px}#ch{color:var(--ch);font-weight:600;margin:16px 0 0;min-height:1.55em}</style></head><body><main><h1>Výuka strojařů</h1><p>Zadej heslo, které máš od učitele v Classroomu.</p>
 <form><label for="h">Heslo</label><input type="password" id="h" autocomplete="current-password" autocapitalize="off" spellcheck="false" required autofocus><label class="z"><input type="checkbox" id="z"> Zapamatovat na tomto počítači</label><button>Otevřít</button></form><p id="ch" role="alert"></p><noscript>Zapni v prohlížeči JavaScript.</noscript></main><script>
-(()=>{const S=Uint8Array.from(atob('GN6aqY9LSNgpeGWe3gVwkQ=='),c=>c.charCodeAt(0)),IT=600000,K='vyuka-inventoru',q=s=>document.querySelector(s),ch=t=>q('#ch').textContent=t;
+(()=>{const S=Uint8Array.from(atob('QuWWXXnfGev45OnprEO6Hw=='),c=>c.charCodeAt(0)),IT=600000,K='vyuka-inventoru',q=s=>document.querySelector(s),ch=t=>q('#ch').textContent=t;
 if(!window.crypto||!crypto.subtle){ch('Otevři stránku přes adresu, která začíná https://.');q('button').disabled=true;return}
 const cti=async f=>{for(let i=0;;i++)try{const r=await fetch(f);if(!r.ok)throw 0;return new Uint8Array(await r.arrayBuffer())}catch(e){if(i>2)throw new Error('sit');await new Promise(r=>setTimeout(r,400*(i+1)))}};
 const uloz=(s,v)=>{try{s.setItem(K,v)}catch(e){}},vem=s=>{try{return s.getItem(K)}catch(e){return null}};
